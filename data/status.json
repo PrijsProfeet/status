@@ -923,7 +923,7 @@
       ]
     }
   },
-  "generated_at": "2026-11-30T22:55:23.614168+00:00",
+  "generated_at": "2026-11-30T23:00:58.473995+00:00",
   "incidents": [
     {
       "chain": "Albert Heijn",
@@ -1643,9 +1643,15 @@
           "failed_runs": 0,
           "first_failure": null,
           "runs": 291
+        },
+        {
+          "date": "2026-12-01",
+          "failed_runs": 0,
+          "first_failure": null,
+          "runs": 1
         }
       ],
-      "last_checked": "2026-11-30T22:55:24.581227+00:00",
+      "last_checked": "2026-11-30T23:01:00.507940+00:00",
       "name": "API",
       "reason": "ok",
       "status": "up",
@@ -1928,9 +1934,15 @@
           "failed_runs": 0,
           "first_failure": null,
           "runs": 291
+        },
+        {
+          "date": "2026-12-01",
+          "failed_runs": 0,
+          "first_failure": null,
+          "runs": 1
         }
       ],
-      "last_checked": "2026-11-30T22:55:25.872074+00:00",
+      "last_checked": "2026-11-30T23:01:02.016748+00:00",
       "name": "API",
       "reason": "ok",
       "status": "up",
@@ -2150,9 +2162,15 @@
           "failed_runs": 0,
           "first_failure": null,
           "runs": 291
+        },
+        {
+          "date": "2026-12-01",
+          "failed_runs": 0,
+          "first_failure": null,
+          "runs": 1
         }
       ],
-      "last_checked": "2026-11-30T22:55:27.190711+00:00",
+      "last_checked": "2026-11-30T23:01:04.214728+00:00",
       "name": "API",
       "reason": "ok",
       "status": "up",
@@ -2435,9 +2453,15 @@
           "failed_runs": 0,
           "first_failure": null,
           "runs": 291
+        },
+        {
+          "date": "2026-12-01",
+          "failed_runs": 0,
+          "first_failure": null,
+          "runs": 1
         }
       ],
-      "last_checked": "2026-11-30T22:55:24.813790+00:00",
+      "last_checked": "2026-11-30T23:01:00.787176+00:00",
       "name": "MCP-connector",
       "reason": "ok",
       "status": "up",
@@ -2720,9 +2744,15 @@
           "failed_runs": 0,
           "first_failure": null,
           "runs": 291
+        },
+        {
+          "date": "2026-12-01",
+          "failed_runs": 0,
+          "first_failure": null,
+          "runs": 1
         }
       ],
-      "last_checked": "2026-11-30T22:55:26.084792+00:00",
+      "last_checked": "2026-11-30T23:01:02.496935+00:00",
       "name": "MCP-connector",
       "reason": "ok",
       "status": "up",
@@ -3008,9 +3038,15 @@
           "failed_runs": 0,
           "first_failure": null,
           "runs": 291
+        },
+        {
+          "date": "2026-12-01",
+          "failed_runs": 0,
+          "first_failure": null,
+          "runs": 1
         }
       ],
-      "last_checked": "2026-11-30T22:55:24.353887+00:00",
+      "last_checked": "2026-11-30T23:00:59.840404+00:00",
       "name": "Website",
       "reason": "ok",
       "status": "up",
@@ -3302,9 +3338,15 @@
           "failed_runs": 0,
           "first_failure": null,
           "runs": 291
+        },
+        {
+          "date": "2026-12-01",
+          "failed_runs": 0,
+          "first_failure": null,
+          "runs": 1
         }
       ],
-      "last_checked": "2026-11-30T22:55:25.656460+00:00",
+      "last_checked": "2026-11-30T23:01:01.738906+00:00",
       "name": "Website",
       "reason": "ok",
       "status": "up",
@@ -3524,9 +3566,15 @@
           "failed_runs": 0,
           "first_failure": null,
           "runs": 291
+        },
+        {
+          "date": "2026-12-01",
+          "failed_runs": 0,
+          "first_failure": null,
+          "runs": 1
         }
       ],
-      "last_checked": "2026-11-30T22:55:26.961918+00:00",
+      "last_checked": "2026-11-30T23:01:03.554691+00:00",
       "name": "Website",
       "reason": "ok",
       "status": "up",
@@ -3538,22 +3586,44 @@
       "host": "www.prijsprofeet.be",
       "months": [
         {
-          "availability": 0.9994443222467904,
-          "availability_pct": 99.9444,
+          "availability": 1.0,
+          "availability_pct": 100.0,
           "closed": false,
+          "downtime_minutes": 0.0,
+          "host": "www.prijsprofeet.be",
+          "measured": true,
+          "measured_from": "2026-11-30T23:00:00+00:00",
+          "measured_to": "2026-11-30T23:01:05.273323+00:00",
+          "met": true,
+          "month": "2026-12",
+          "partial": true,
+          "probe": "https://www.prijsprofeet.be/api/v1/ready",
+          "samples": {
+            "bad": 0,
+            "expected": 2,
+            "good": 2,
+            "missing": 0
+          },
+          "step_seconds": 30,
+          "target_pct": 99.5
+        },
+        {
+          "availability": 0.9994444444444445,
+          "availability_pct": 99.9444,
+          "closed": true,
           "downtime_minutes": 24.0,
           "host": "www.prijsprofeet.be",
           "measured": true,
           "measured_from": "2026-10-31T23:00:00+00:00",
-          "measured_to": "2026-11-30T22:50:35.371666+00:00",
+          "measured_to": "2026-11-30T23:00:00+00:00",
           "met": true,
           "month": "2026-11",
-          "partial": true,
+          "partial": false,
           "probe": "https://www.prijsprofeet.be/api/v1/ready",
           "samples": {
             "bad": 47,
-            "expected": 86381,
-            "good": 86333,
+            "expected": 86400,
+            "good": 86352,
             "missing": 1
           },
           "step_seconds": 30,
@@ -3666,14 +3736,6 @@
           "met": null,
           "month": "2026-01",
           "note": "not measured \u2014 the SLA probe for this host went live on 2026-09-26"
-        },
-        {
-          "availability": null,
-          "host": "www.prijsprofeet.be",
-          "measured": false,
-          "met": null,
-          "month": "2025-12",
-          "note": "not measured \u2014 the SLA probe for this host went live on 2026-09-26"
         }
       ],
       "target_pct": 99.5
@@ -3682,22 +3744,44 @@
       "host": "www.prijsprofeet.de",
       "months": [
         {
-          "availability": 0.9996217289688062,
-          "availability_pct": 99.9622,
+          "availability": 1.0,
+          "availability_pct": 100.0,
           "closed": false,
+          "downtime_minutes": 0.0,
+          "host": "www.prijsprofeet.de",
+          "measured": true,
+          "measured_from": "2026-11-30T23:00:00+00:00",
+          "measured_to": "2026-11-30T23:01:06.191527+00:00",
+          "met": true,
+          "month": "2026-12",
+          "partial": true,
+          "probe": "https://www.prijsprofeet.de/api/v1/ready",
+          "samples": {
+            "bad": 0,
+            "expected": 2,
+            "good": 2,
+            "missing": 0
+          },
+          "step_seconds": 30,
+          "target_pct": 99.5
+        },
+        {
+          "availability": 0.9996218260399784,
+          "availability_pct": 99.9622,
+          "closed": true,
           "downtime_minutes": 14.0,
           "host": "www.prijsprofeet.de",
           "measured": true,
           "measured_from": "2026-11-05T06:00:00+00:00",
-          "measured_to": "2026-11-30T22:50:36.376766+00:00",
+          "measured_to": "2026-11-30T23:00:00+00:00",
           "met": true,
           "month": "2026-11",
           "partial": true,
           "probe": "https://www.prijsprofeet.de/api/v1/ready",
           "samples": {
             "bad": 26,
-            "expected": 74021,
-            "good": 73994,
+            "expected": 74040,
+            "good": 74013,
             "missing": 2
           },
           "step_seconds": 30,
@@ -3782,14 +3866,6 @@
           "met": null,
           "month": "2026-01",
           "note": "not measured \u2014 the SLA probe for this host went live on 2026-11-05"
-        },
-        {
-          "availability": null,
-          "host": "www.prijsprofeet.de",
-          "measured": false,
-          "met": null,
-          "month": "2025-12",
-          "note": "not measured \u2014 the SLA probe for this host went live on 2026-11-05"
         }
       ],
       "target_pct": 99.5
@@ -3798,22 +3874,44 @@
       "host": "www.prijsprofeet.nl",
       "months": [
         {
-          "availability": 0.9999073870411317,
-          "availability_pct": 99.9907,
+          "availability": 1.0,
+          "availability_pct": 100.0,
           "closed": false,
+          "downtime_minutes": 0.0,
+          "host": "www.prijsprofeet.nl",
+          "measured": true,
+          "measured_from": "2026-11-30T23:00:00+00:00",
+          "measured_to": "2026-11-30T23:01:04.394174+00:00",
+          "met": true,
+          "month": "2026-12",
+          "partial": true,
+          "probe": "https://www.prijsprofeet.nl/api/v1/ready",
+          "samples": {
+            "bad": 0,
+            "expected": 2,
+            "good": 2,
+            "missing": 0
+          },
+          "step_seconds": 30,
+          "target_pct": 99.5
+        },
+        {
+          "availability": 0.9999074074074074,
+          "availability_pct": 99.9907,
+          "closed": true,
           "downtime_minutes": 4.0,
           "host": "www.prijsprofeet.nl",
           "measured": true,
           "measured_from": "2026-10-31T23:00:00+00:00",
-          "measured_to": "2026-11-30T22:50:34.392041+00:00",
+          "measured_to": "2026-11-30T23:00:00+00:00",
           "met": true,
           "month": "2026-11",
-          "partial": true,
+          "partial": false,
           "probe": "https://www.prijsprofeet.nl/api/v1/ready",
           "samples": {
             "bad": 7,
-            "expected": 86381,
-            "good": 86373,
+            "expected": 86400,
+            "good": 86392,
             "missing": 1
           },
           "step_seconds": 30,
@@ -3961,14 +4059,6 @@
           "measured": false,
           "met": null,
           "month": "2026-01",
-          "note": "not measured \u2014 the SLA probe for this host went live on 2026-07-13"
-        },
-        {
-          "availability": null,
-          "host": "www.prijsprofeet.nl",
-          "measured": false,
-          "met": null,
-          "month": "2025-12",
           "note": "not measured \u2014 the SLA probe for this host went live on 2026-07-13"
         }
       ],
