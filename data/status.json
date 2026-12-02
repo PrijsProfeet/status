@@ -1203,7 +1203,7 @@
       ]
     }
   },
-  "generated_at": "2026-12-02T08:35:26.485934+00:00",
+  "generated_at": "2026-12-02T08:40:32.518338+00:00",
   "incidents": [
     {
       "chain": "PLUS",
@@ -1945,10 +1945,10 @@
           "date": "2026-12-02",
           "failed_runs": 0,
           "first_failure": null,
-          "runs": 117
+          "runs": 118
         }
       ],
-      "last_checked": "2026-12-02T08:35:27.966964+00:00",
+      "last_checked": "2026-12-02T08:40:33.386077+00:00",
       "name": "API",
       "reason": "ok",
       "status": "up",
@@ -2236,10 +2236,10 @@
           "date": "2026-12-02",
           "failed_runs": 0,
           "first_failure": null,
-          "runs": 117
+          "runs": 118
         }
       ],
-      "last_checked": "2026-12-02T08:35:29.756224+00:00",
+      "last_checked": "2026-12-02T08:40:34.517144+00:00",
       "name": "API",
       "reason": "ok",
       "status": "up",
@@ -2470,10 +2470,10 @@
           "date": "2026-12-02",
           "failed_runs": 0,
           "first_failure": null,
-          "runs": 117
+          "runs": 118
         }
       ],
-      "last_checked": "2026-12-02T08:35:31.102101+00:00",
+      "last_checked": "2026-12-02T08:40:36.299544+00:00",
       "name": "API",
       "reason": "ok",
       "status": "up",
@@ -2761,10 +2761,10 @@
           "date": "2026-12-02",
           "failed_runs": 0,
           "first_failure": null,
-          "runs": 117
+          "runs": 118
         }
       ],
-      "last_checked": "2026-12-02T08:35:28.578432+00:00",
+      "last_checked": "2026-12-02T08:40:33.572930+00:00",
       "name": "MCP-connector",
       "reason": "ok",
       "status": "up",
@@ -3052,10 +3052,10 @@
           "date": "2026-12-02",
           "failed_runs": 0,
           "first_failure": null,
-          "runs": 117
+          "runs": 118
         }
       ],
-      "last_checked": "2026-12-02T08:35:30.336641+00:00",
+      "last_checked": "2026-12-02T08:40:35.023276+00:00",
       "name": "MCP-connector",
       "reason": "ok",
       "status": "up",
@@ -3343,10 +3343,10 @@
           "date": "2026-12-02",
           "failed_runs": 0,
           "first_failure": null,
-          "runs": 117
+          "runs": 118
         }
       ],
-      "last_checked": "2026-12-02T08:35:27.407131+00:00",
+      "last_checked": "2026-12-02T08:40:33.203653+00:00",
       "name": "Website",
       "reason": "ok",
       "status": "up",
@@ -3643,10 +3643,10 @@
           "date": "2026-12-02",
           "failed_runs": 0,
           "first_failure": null,
-          "runs": 117
+          "runs": 118
         }
       ],
-      "last_checked": "2026-12-02T08:35:29.531374+00:00",
+      "last_checked": "2026-12-02T08:40:34.327646+00:00",
       "name": "Website",
       "reason": "ok",
       "status": "up",
@@ -3877,10 +3877,10 @@
           "date": "2026-12-02",
           "failed_runs": 0,
           "first_failure": null,
-          "runs": 117
+          "runs": 118
         }
       ],
-      "last_checked": "2026-12-02T08:35:30.866648+00:00",
+      "last_checked": "2026-12-02T08:40:35.822475+00:00",
       "name": "Website",
       "reason": "ok",
       "status": "up",
@@ -3899,15 +3899,15 @@
           "host": "www.prijsprofeet.be",
           "measured": true,
           "measured_from": "2026-11-30T23:00:00+00:00",
-          "measured_to": "2026-12-02T08:30:49.081149+00:00",
+          "measured_to": "2026-12-02T08:40:37.387281+00:00",
           "met": true,
           "month": "2026-12",
           "partial": true,
           "probe": "https://www.prijsprofeet.be/api/v1/ready",
           "samples": {
             "bad": 0,
-            "expected": 4021,
-            "good": 4022,
+            "expected": 4041,
+            "good": 4041,
             "missing": 0
           },
           "step_seconds": 30,
@@ -4050,22 +4050,22 @@
       "host": "www.prijsprofeet.de",
       "months": [
         {
-          "availability": 0.9997513056453619,
-          "availability_pct": 99.9751,
+          "availability": 0.9997525365008662,
+          "availability_pct": 99.9753,
           "closed": false,
           "downtime_minutes": 0.5,
           "host": "www.prijsprofeet.de",
           "measured": true,
           "measured_from": "2026-11-30T23:00:00+00:00",
-          "measured_to": "2026-12-02T08:30:50.375527+00:00",
+          "measured_to": "2026-12-02T08:40:38.112127+00:00",
           "met": true,
           "month": "2026-12",
           "partial": true,
           "probe": "https://www.prijsprofeet.de/api/v1/ready",
           "samples": {
             "bad": 1,
-            "expected": 4021,
-            "good": 4020,
+            "expected": 4041,
+            "good": 4040,
             "missing": 0
           },
           "step_seconds": 30,
@@ -4180,22 +4180,22 @@
       "host": "www.prijsprofeet.nl",
       "months": [
         {
-          "availability": 0.9997513056453619,
-          "availability_pct": 99.9751,
+          "availability": 0.9997525365008662,
+          "availability_pct": 99.9753,
           "closed": false,
           "downtime_minutes": 0.5,
           "host": "www.prijsprofeet.nl",
           "measured": true,
           "measured_from": "2026-11-30T23:00:00+00:00",
-          "measured_to": "2026-12-02T08:30:47.893552+00:00",
+          "measured_to": "2026-12-02T08:40:36.420529+00:00",
           "met": true,
           "month": "2026-12",
           "partial": true,
           "probe": "https://www.prijsprofeet.nl/api/v1/ready",
           "samples": {
             "bad": 1,
-            "expected": 4021,
-            "good": 4021,
+            "expected": 4041,
+            "good": 4040,
             "missing": 0
           },
           "step_seconds": 30,
