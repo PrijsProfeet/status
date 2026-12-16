@@ -98,16 +98,19 @@ SITES = [
     ("be", "https://www.prijsprofeet.be", "_be"),
     # Zachte launch (prijsprofeet#1863): de site staat er, de ketens nog niet.
     ("de", "https://www.prijsprofeet.de", "_de"),
+    # Zachte launch (prijsprofeet#2744): `.fr` staat er, indexeren volgt. De
+    # connector antwoordt er wel (`/api/v1/mcp`), dus een MCP-rij.
+    ("fr", "https://www.prijsprofeet.fr", "_fr"),
 ]
 # Een winkel zonder MCP-connector (`Storefront.api_pages=False`: `/api/v1/mcp`
 # geeft er een 404). Die rij zou altijd "storing" zeggen.
 NO_MCP = {"de"}
 # Dutch names for the feed and the incident names. The page does not read
 # them: it names a country in the visitor's language (app.js, STRINGS).
-COUNTRY_NAMES = {"nl": "Nederland", "be": "België", "de": "Duitsland"}
-COUNTRY_NAMES_EN = {"nl": "Netherlands", "be": "Belgium", "de": "Germany"}
+COUNTRY_NAMES = {"nl": "Nederland", "be": "België", "de": "Duitsland", "fr": "Frankrijk"}
+COUNTRY_NAMES_EN = {"nl": "Netherlands", "be": "Belgium", "de": "Germany", "fr": "France"}
 # De sleutel van een controle draagt het land als achtervoegsel (`api_be`).
-_HOST_SUFFIX = re.compile(r"_(be|de)$")
+_HOST_SUFFIX = re.compile(r"_(be|de|fr)$")
 
 # What status.json stores is a CODE, never a sentence: the page renders it in
 # the visitor's language (app.js, STRINGS.*.reason), and once the Belgian
