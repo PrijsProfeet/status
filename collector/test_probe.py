@@ -337,6 +337,7 @@ class TestBothStorefronts(unittest.TestCase):
         self.assertEqual(len(suffixes), len(set(suffixes)))
         self.assertIn("https://www.prijsprofeet.be", [url for _g, url, _s in SITES])
         self.assertIn("https://www.prijsprofeet.de", [url for _g, url, _s in SITES])
+        self.assertIn("https://www.prijsprofeet.fr", [url for _g, url, _s in SITES])
 
     def test_de_has_no_mcp_row_because_its_storefront_has_no_connector(self):
         from probe import NO_MCP
@@ -348,6 +349,7 @@ class TestBothStorefronts(unittest.TestCase):
         from probe import _HOST_SUFFIX
 
         self.assertEqual(_HOST_SUFFIX.sub("", "api_de"), "api")
+        self.assertEqual(_HOST_SUFFIX.sub("", "mcp_fr"), "mcp")
         self.assertEqual(_HOST_SUFFIX.sub("", "website_be"), "website")
         self.assertEqual(_HOST_SUFFIX.sub("", "api"), "api")
 

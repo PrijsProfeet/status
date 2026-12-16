@@ -31,11 +31,11 @@ const STALE_AFTER_MINUTES = 20;
 // French, like its storefront (prijsprofeet#1568), and German (prijsprofeet#1697); English is there for API
 // customers on both (prijsprofeet#1670). A language listed here needs a STRINGS
 // table, and the language switch appears on its own.
-const COUNTRIES = ['nl', 'be', 'de'];
+const COUNTRIES = ['nl', 'be', 'de', 'fr'];
 // The overview is a fourth choice, not a country: every storefront in one table,
 // for us and for customers who use more than one. It speaks every language.
 const OVERVIEW = 'all';
-const LANGS = { nl: ['nl', 'en'], be: ['nl', 'fr', 'de', 'en'], de: ['de', 'en'], [OVERVIEW]: ['nl', 'fr', 'de', 'en'] };
+const LANGS = { nl: ['nl', 'en'], be: ['nl', 'fr', 'de', 'en'], de: ['de', 'en'], fr: ['fr', 'en'], [OVERVIEW]: ['nl', 'fr', 'de', 'en'] };
 // Never picked from the browser: plenty of Dutch and Belgian visitors run an
 // English browser and read the consumer site in Dutch. English comes from the
 // switch or from a link (?taal=en, which the English API pages use).
@@ -44,7 +44,7 @@ const NOT_FROM_BROWSER = ['en'];
 // German pages fall back to French, like the German storefront reads the French
 // product names: in East Belgium French is read before Dutch (prijsprofeet#1697).
 const TITLE_FALLBACK = { de: 'fr' };
-const HOSTS = { nl: 'www.prijsprofeet.nl', be: 'www.prijsprofeet.be', de: 'www.prijsprofeet.de' };
+const HOSTS = { nl: 'www.prijsprofeet.nl', be: 'www.prijsprofeet.be', de: 'www.prijsprofeet.de', fr: 'www.prijsprofeet.fr' };
 // Rows shown to visitors, in this order. The API rows sit in the business block.
 const VISITOR_CHECKS = ['website', 'mcp'];
 const STORAGE_KEY = 'pp_status_choice';
@@ -65,6 +65,7 @@ const STRINGS = {
     country_nl: 'Nederland',
     country_be: 'België',
     country_de: 'Duitsland',
+    country_fr: 'Frankrijk',
     lang_nl: 'Nederlands',
     lang_fr: 'Français',
     lang_de: 'Deutsch',
@@ -191,6 +192,7 @@ const STRINGS = {
     country_nl: 'Pays-Bas',
     country_be: 'Belgique',
     country_de: 'Allemagne',
+    country_fr: 'France',
     lang_nl: 'Nederlands',
     lang_fr: 'Français',
     lang_de: 'Deutsch',
@@ -317,6 +319,7 @@ const STRINGS = {
     country_nl: 'Niederlande',
     country_be: 'Belgien',
     country_de: 'Deutschland',
+    country_fr: 'Frankreich',
     lang_nl: 'Nederlands',
     lang_fr: 'Français',
     lang_de: 'Deutsch',
@@ -444,6 +447,7 @@ const STRINGS = {
     country_nl: 'Netherlands',
     country_be: 'Belgium',
     country_de: 'Germany',
+    country_fr: 'France',
     lang_nl: 'Nederlands',
     lang_fr: 'Français',
     lang_de: 'Deutsch',
@@ -579,7 +583,7 @@ function initialChoice() {
   }
   const browser = navigator.languages || [navigator.language || ''];
   const country =
-    [params.get('land'), stored.country, browser.some((l) => /-be$/i.test(l)) ? 'be' : null, browser.some((l) => /-de$/i.test(l)) ? 'de' : null].find((c) =>
+    [params.get('land'), stored.country, browser.some((l) => /-be$/i.test(l)) ? 'be' : null, browser.some((l) => /-de$/i.test(l)) ? 'de' : null, browser.some((l) => /-fr$/i.test(l)) ? 'fr' : null].find((c) =>
       c === OVERVIEW || COUNTRIES.includes(c),
     ) || 'nl';
   const langs = LANGS[country];
