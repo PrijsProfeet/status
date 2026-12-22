@@ -359,7 +359,10 @@ def _update_freshness_incidents(
         return
     fresh_by = summary.get("fresh_by") or "07:00"
     hour, minute = (int(x) for x in fresh_by.split(":"))
+    listed: set[str] = set()
+    newest_at: Optional[str] = None
     for chain in summary.get("retailers", []):
+        listed.add(chain["retailer"])
         latest = chain.get("latest") or {}
         day, fresh = latest.get("day"), latest.get("fresh")
         if not isinstance(day, str) or not isinstance(fresh, bool):
@@ -370,6 +373,7 @@ def _update_freshness_incidents(
             .astimezone(timezone.utc)
             .isoformat()
         )
+        newest_at = max(newest_at or at, at)
         key = f"versheid:{chain['retailer']}:{host}"
         ongoing = next(
             (i for i in data["incidents"] if i["service"] == key and i["resolved_at"] is None),
@@ -391,6 +395,24 @@ def _update_freshness_incidents(
             )
         elif fresh and ongoing is not None and at > ongoing["started_at"]:
             ongoing["resolved_at"] = at
+
+    # A chain the app stopped measuring (switched off, like Boni on 2026-12-22)
+    # never turns fresh again, so its incident would stay open for ever. The
+    # measurement no longer lists it: that is an answer, and it closes the
+    # incident at the newest measured morning. An empty list closes nothing.
+    if newest_at is None:
+        return
+    prefix, suffix = "versheid:", f":{host}"
+    for incident in data["incidents"]:
+        key = incident["service"]
+        if (
+            incident["resolved_at"] is None
+            and key.startswith(prefix)
+            and key.endswith(suffix)
+            and key[len(prefix) : -len(suffix)] not in listed
+            and newest_at > incident["started_at"]
+        ):
+            incident["resolved_at"] = newest_at
 
 
 def fetch_alerts(base_url: str) -> Optional[list[dict[str, Any]]]:

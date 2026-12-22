@@ -227,6 +227,29 @@ class TestFreshnessIncidents(unittest.TestCase):
             ["Albert Heijn (Nederland)", "Albert Heijn (België)"],
         )
 
+    def test_a_chain_that_leaves_the_measurement_closes_its_incident(self):
+        data = _fresh_data()
+        self._run(data, "2026-12-14", False, retailer="boni", name="Boni")
+        self._run(data, "2026-12-22", True)
+        [i] = data["incidents"]
+        self.assertEqual(i["resolved_at"], "2026-12-22T06:00:00+00:00")
+
+    def test_an_empty_answer_closes_nothing(self):
+        data = _fresh_data()
+        self._run(data, "2026-12-14", False, retailer="boni", name="Boni")
+        probe._update_freshness_incidents(
+            data, self.HOST, "nl", {"fresh_by": "07:00", "retailers": []}
+        )
+        self.assertIsNone(data["incidents"][0]["resolved_at"])
+
+    def test_another_host_does_not_close_it(self):
+        data = _fresh_data()
+        self._run(data, "2026-12-14", False, retailer="boni", name="Boni")
+        probe._update_freshness_incidents(
+            data, "www.prijsprofeet.be", "be", self._summary("2026-12-22", True, retailer="colruyt")
+        )
+        self.assertIsNone(data["incidents"][0]["resolved_at"])
+
     def test_the_feed_says_not_fresh_and_fresh_again_not_storing(self):
         data = _fresh_data()
         self._run(data, "2026-10-12", False)
