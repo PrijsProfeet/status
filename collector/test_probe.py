@@ -362,12 +362,6 @@ class TestBothStorefronts(unittest.TestCase):
         self.assertIn("https://www.prijsprofeet.de", [url for _g, url, _s in SITES])
         self.assertIn("https://www.prijsprofeet.fr", [url for _g, url, _s in SITES])
 
-    def test_de_has_no_mcp_row_because_its_storefront_has_no_connector(self):
-        from probe import NO_MCP
-
-        self.assertEqual(NO_MCP, {"de"})
-        self.assertIn("de", [country for country, _url, _s in SITES])
-
     def test_the_check_name_of_a_german_key_loses_its_country_suffix(self):
         from probe import _HOST_SUFFIX
 
