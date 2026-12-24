@@ -148,7 +148,6 @@ const STRINGS = {
     incidents_none: 'geen',
     incidents_open: (n) => `${n} lopend`,
     fresh_count: '{fresh}/{total} vers',
-    no_connector: 'n.v.t.',
     col_chain: 'Keten',
     col_at_seven: 'Om 07:00',
     running: ' (loopt nog)',
@@ -275,7 +274,6 @@ const STRINGS = {
     incidents_none: 'aucun',
     incidents_open: (n) => (n === 1 ? '1 en cours' : `${n} en cours`),
     fresh_count: '{fresh}/{total} à jour',
-    no_connector: 's.o.',
     col_chain: 'Chaîne',
     col_at_seven: 'À 07h00',
     running: ' (en cours)',
@@ -403,7 +401,6 @@ const STRINGS = {
     incidents_none: 'keine',
     incidents_open: (n) => `${n} laufend`,
     fresh_count: '{fresh}/{total} aktuell',
-    no_connector: 'entfällt',
     col_chain: 'Kette',
     col_at_seven: 'Um 07:00',
     running: ' (läuft noch)',
@@ -530,7 +527,6 @@ const STRINGS = {
     incidents_none: 'none',
     incidents_open: (n) => `${n} ongoing`,
     fresh_count: '{fresh}/{total} fresh',
-    no_connector: 'n/a',
     col_chain: 'Chain',
     col_at_seven: 'At 07:00',
     running: ' (running)',
@@ -1329,9 +1325,7 @@ function renderOverview(data) {
     for (const check of ['website', 'mcp', 'api']) {
       const found = services.find(([, s]) => s.check === check);
       if (!found) {
-        // A storefront without the connector (.de): no row to be down.
-        const cell = row.insertCell();
-        cell.textContent = check === 'mcp' ? t('no_connector') : '—';
+        row.insertCell().textContent = '—';
         continue;
       }
       const key = serviceStatus(found[1]);
@@ -1392,6 +1386,20 @@ function renderData(data) {
   renderOverview(data);
 }
 
+/* New data rebuilds the tables, so a poll would close the chain table a visitor
+ * has open and throw them back up the page. Reopen it before anything reads
+ * the layout, or the browser clamps the scroll position to the shorter page. */
+function renderPolledData(data) {
+  const wasOpen = document.querySelector('.fresh-details[open]') !== null;
+  const offsets = [...document.querySelectorAll('.table-wrap')].map((w) => w.scrollLeft);
+  renderData(data);
+  const details = document.querySelector('.fresh-details');
+  if (details) details.open = wasOpen;
+  document.querySelectorAll('.table-wrap').forEach((w, i) => {
+    w.scrollLeft = offsets[i] || 0;
+  });
+}
+
 /* Re-renders the "Bijgewerkt N geleden" line between polls, without a network
  * call — so the page doesn't need a fresh fetch just to stop lying about
  * how old the data on screen is. */
@@ -1407,7 +1415,7 @@ async function refresh() {
     const data = await getJSON('data/status.json');
     lastData = data;
     lastFetchedAt = Date.now();
-    renderData(data);
+    renderPolledData(data);
   } catch (err) {
     // Leave whatever last rendered successfully on screen — replacing a
     // real (if slightly stale) status with "could not load" on a single

@@ -102,9 +102,6 @@ SITES = [
     # connector antwoordt er wel (`/api/v1/mcp`), dus een MCP-rij.
     ("fr", "https://www.prijsprofeet.fr", "_fr"),
 ]
-# Een winkel zonder MCP-connector (`Storefront.api_pages=False`: `/api/v1/mcp`
-# geeft er een 404). Die rij zou altijd "storing" zeggen.
-NO_MCP = {"de"}
 # Dutch names for the feed and the incident names. The page does not read
 # them: it names a country in the visitor's language (app.js, STRINGS).
 COUNTRY_NAMES = {"nl": "Nederland", "be": "België", "de": "Duitsland", "fr": "Frankrijk"}
@@ -948,11 +945,10 @@ def main() -> int:
             data, "api" + suffix, "API", base_url + "/api/v1/ready",
             with_retry(check_api, base_url), country,
         )
-        if country not in NO_MCP:
-            _update_service(
-                data, "mcp" + suffix, "MCP-connector", base_url + MCP_PATH,
-                with_retry(check_mcp, base_url), country,
-            )
+        _update_service(
+            data, "mcp" + suffix, "MCP-connector", base_url + MCP_PATH,
+            with_retry(check_mcp, base_url), country,
+        )
 
     for country, base_url, _suffix in SITES:
         host = base_url.removeprefix("https://")
