@@ -132,7 +132,7 @@ REASON_TEXT = {
     "tls": "onbereikbaar: TLS-fout",
     "unreachable": "onbereikbaar",
     "mcp_invalid": "geen geldig MCP-antwoord",
-    "mcp_tools": "tool search of fetch ontbreekt",
+    "mcp_tools": "tool search, fetch of price_recipe ontbreekt",
     "not_fresh": "data van vannacht niet bijgewerkt om 07:00",
 }
 
@@ -158,7 +158,7 @@ REASON_TEXT_EN = {
     "tls": "unreachable: TLS error",
     "unreachable": "unreachable",
     "mcp_invalid": "no valid MCP answer",
-    "mcp_tools": "tool search or fetch is missing",
+    "mcp_tools": "tool search, fetch or price_recipe is missing",
     "not_fresh": "last night's data not updated by 07:00",
 }
 
@@ -249,6 +249,13 @@ MCP_PATH = "/api/v1/mcp"
 # The tools the Claude and ChatGPT directories list. An answer without them is
 # a broken connector, however green its status code.
 MCP_TOOLS = {"search", "fetch"}
+# `price_recipe` exists only where prijsprofeet offers it (RECIPE_COUNTRIES in
+# its mcp_connector.py), so not on .fr. A new country starts without it here.
+RECIPE_HOSTS = {
+    "https://www.prijsprofeet.nl",
+    "https://www.prijsprofeet.be",
+    "https://www.prijsprofeet.de",
+}
 MCP_TOOLS_LIST = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}).encode()
 
 
@@ -270,7 +277,8 @@ def check_mcp(base_url: str) -> CheckResult:
         tools = {t["name"] for t in json.loads(body)["result"]["tools"]}
     except (json.JSONDecodeError, KeyError, TypeError):
         return CheckResult(False, "mcp_invalid")
-    if MCP_TOOLS - tools:
+    expected = MCP_TOOLS | ({"price_recipe"} if base_url in RECIPE_HOSTS else set())
+    if expected - tools:
         return CheckResult(False, "mcp_tools")
     return CheckResult(True, "ok")
 

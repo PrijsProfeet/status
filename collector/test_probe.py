@@ -815,6 +815,16 @@ class TestMcpCheck(unittest.TestCase):
         self.assertFalse(result.ok)
         self.assertEqual(result.reason, "mcp_tools")
 
+    def test_the_recipe_tool_is_expected_only_where_it_exists(self):
+        self._answer(200, self._tools("search", "fetch"))
+        for country, base_url, _suffix in probe.SITES:
+            with self.subTest(country):
+                self.assertEqual(probe.check_mcp(base_url).ok, country == "fr")
+        self._answer(200, self._tools("search", "fetch", "price_recipe"))
+        for country, base_url, _suffix in probe.SITES:
+            with self.subTest(country):
+                self.assertTrue(probe.check_mcp(base_url).ok)
+
     def test_a_200_without_a_tool_list_is_down(self):
         self._answer(200, b"<html>maintenance</html>")
         self.assertFalse(probe.check_mcp("https://h").ok)
