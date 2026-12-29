@@ -1205,7 +1205,7 @@ function incidentName(incident) {
   if (incident.kind === 'alert') {
     return incident[`title_${choice.lang}`] || incident.title;
   }
-  return t(`check_${incident.service.replace(/_(be|de)$/, '')}`);
+  return t(`check_${incident.service.replace(/_(be|de|fr)$/, '')}`);
 }
 
 function renderIncidents(data) {

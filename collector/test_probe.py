@@ -611,6 +611,14 @@ class TestReasonCodes(unittest.TestCase):
         for code in probe.REASON_TEXT:
             self.assertRegex(app, rf"\b{code}:", code)
 
+    def test_the_page_strips_every_country_suffix(self):
+        # Without its suffix here, a .fr incident was titled "check_mcp_fr".
+        from pathlib import Path
+
+        app = (Path(__file__).resolve().parent.parent / "app.js").read_text()
+        suffixes = "|".join(s.removeprefix("_") for _c, _u, s in probe.SITES if s)
+        self.assertIn(f"incident.service.replace(/_({suffixes})$/", app)
+
     def test_a_row_stores_its_country_and_check(self):
         data = _fresh_data()
         _update_service(data, "mcp_be", "MCP-connector", "url", CheckResult(True, "ok"), "be")
