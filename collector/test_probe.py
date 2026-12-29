@@ -540,6 +540,14 @@ class TestAlertIncidents(unittest.TestCase):
         by_host = {i["host"]: i["title_en"] for i in data["incidents"]}
         self.assertEqual(by_host, {self.NL: "The API is responding slowly", self.BE: None})
 
+    def test_the_german_title_is_kept_and_its_absence_is_none(self):
+        data = _fresh_data()
+        duits = {**self.SLOW, "title_de": "Die API antwortet langsam"}
+        _update_alert_incidents(data, "www.prijsprofeet.de", "de", [duits], "2026-10-13T10:20:00+00:00")
+        _update_alert_incidents(data, self.NL, "nl", [self.SLOW], "2026-10-13T10:20:00+00:00")
+        by_host = {i["host"]: i["title_de"] for i in data["incidents"]}
+        self.assertEqual(by_host, {"www.prijsprofeet.de": "Die API antwortet langsam", self.NL: None})
+
     def test_no_answer_changes_nothing_and_an_answer_without_it_closes_it(self):
         data = _fresh_data()
         _update_alert_incidents(data, self.NL, "nl", [self.SLOW], "2026-10-13T10:20:00+00:00")

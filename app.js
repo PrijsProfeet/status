@@ -40,10 +40,6 @@ const LANGS = { nl: ['nl', 'en'], be: ['nl', 'fr', 'de', 'en'], de: ['de', 'en']
 // English browser and read the consumer site in Dutch. English comes from the
 // switch or from a link (?taal=en, which the English API pages use).
 const NOT_FROM_BROWSER = ['en'];
-// An alert carries a Dutch, French and English title (prijsprofeet alerts.yml).
-// German pages fall back to French, like the German storefront reads the French
-// product names: in East Belgium French is read before Dutch (prijsprofeet#1697).
-const TITLE_FALLBACK = { de: 'fr' };
 const HOSTS = { nl: 'www.prijsprofeet.nl', be: 'www.prijsprofeet.be', de: 'www.prijsprofeet.de', fr: 'www.prijsprofeet.fr' };
 // Rows shown to visitors, in this order. The API rows sit in the business block.
 const VISITOR_CHECKS = ['website', 'mcp'];
@@ -1198,7 +1194,7 @@ function incidentsOf(data, country) {
 
 // What the page calls an incident, in the visitor's language. The stored
 // `name` is the feed's Dutch and is not read here. An alert carries the app's
-// own titles: French when the app sent one (prijsprofeet#1568), else Dutch.
+// own title in the page's language when the app sent one, else Dutch.
 function incidentTitle(incident) {
   const title = incidentName(incident);
   return choice.country === OVERVIEW ? `${t(`country_${incident.country}`)} · ${title}` : title;
@@ -1207,8 +1203,7 @@ function incidentTitle(incident) {
 function incidentName(incident) {
   if (incident.kind === 'versheid') return t('not_fresh_incident', { chain: incident.chain });
   if (incident.kind === 'alert') {
-    const fallback = TITLE_FALLBACK[choice.lang];
-    return incident[`title_${choice.lang}`] || (fallback && incident[`title_${fallback}`]) || incident.title;
+    return incident[`title_${choice.lang}`] || incident.title;
   }
   return t(`check_${incident.service.replace(/_(be|de)$/, '')}`);
 }

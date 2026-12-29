@@ -48,10 +48,9 @@ monitors answers "up" from inside the very outage it should report.
   `STRINGS.en`, chosen by the switch or `?taal=en` (the English API pages and
   mails link that way) and never from the browser, because many Dutch and
   Belgian visitors run an English browser. An alert carries the app's Dutch
-  `title`, French `title_fr` and English `title_en` (`public_title_fr` and
-  `public_title_en` in its alerts.yml); without one, that language shows the
-  Dutch title. German has no alert title of its own and shows the French one
-  (`TITLE_FALLBACK`), as the German storefront reads the French product names.
+  `title`, French `title_fr`, English `title_en` and German `title_de`
+  (`public_title_fr`, `public_title_en` and `public_title_de` in its
+  alerts.yml); without one, that language shows the Dutch title.
   The Atom feed is Dutch and
   renders the same codes through `REASON_TEXT` in `probe.py`; a test holds
   both tables to the codes the checks write.
