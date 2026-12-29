@@ -32,6 +32,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # A dispatched run can wait 40 minutes for its job while later runs
+          # keep publishing. The default checkout is the commit from trigger
+          # time, so its old generated_at reads as a stall that never happened.
+          ref: main
 
       - name: Test the incident-tracking logic
         run: python3 -m unittest test_probe -v
