@@ -540,6 +540,14 @@ class TestAlertIncidents(unittest.TestCase):
         by_host = {i["host"]: i["title_en"] for i in data["incidents"]}
         self.assertEqual(by_host, {self.NL: "The API is responding slowly", self.BE: None})
 
+    def test_the_german_title_is_kept_and_its_absence_is_none(self):
+        data = _fresh_data()
+        duits = {**self.SLOW, "title_de": "Die API antwortet langsam"}
+        _update_alert_incidents(data, "www.prijsprofeet.de", "de", [duits], "2026-10-13T10:20:00+00:00")
+        _update_alert_incidents(data, self.NL, "nl", [self.SLOW], "2026-10-13T10:20:00+00:00")
+        by_host = {i["host"]: i["title_de"] for i in data["incidents"]}
+        self.assertEqual(by_host, {"www.prijsprofeet.de": "Die API antwortet langsam", self.NL: None})
+
     def test_no_answer_changes_nothing_and_an_answer_without_it_closes_it(self):
         data = _fresh_data()
         _update_alert_incidents(data, self.NL, "nl", [self.SLOW], "2026-10-13T10:20:00+00:00")
@@ -602,6 +610,14 @@ class TestReasonCodes(unittest.TestCase):
         app = (Path(__file__).resolve().parent.parent / "app.js").read_text()
         for code in probe.REASON_TEXT:
             self.assertRegex(app, rf"\b{code}:", code)
+
+    def test_the_page_strips_every_country_suffix(self):
+        # Without its suffix here, a .fr incident was titled "check_mcp_fr".
+        from pathlib import Path
+
+        app = (Path(__file__).resolve().parent.parent / "app.js").read_text()
+        suffixes = "|".join(s.removeprefix("_") for _c, _u, s in probe.SITES if s)
+        self.assertIn(f"incident.service.replace(/_({suffixes})$/", app)
 
     def test_a_row_stores_its_country_and_check(self):
         data = _fresh_data()
