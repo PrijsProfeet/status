@@ -11,7 +11,7 @@ monitors answers "up" from inside the very outage it should report.
 
 - `collector/probe.py` (stdlib-only Python) hits `/`, `/api/v1/ready` and the
   MCP connector (`POST /api/v1/mcp` with `tools/list`, which must list `search`
-  and `fetch`) on
+  and `fetch`, plus `price_recipe` on the `RECIPE_HOSTS`: .nl, .be and .de) on
   every host in its `SITES` table (`www.prijsprofeet.nl`, `www.prijsprofeet.be`),
   rendered as one group per country on a single page, plus the public `/api/v1/sla/summary` endpoint on
   each host for that host's monthly SLA track record (the Business SLA is
